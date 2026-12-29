@@ -3,38 +3,201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tugas Grid & Flex</title>
+  <title>Dashboard & Catalog — Grid + Flex</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- BRANCH-1: Header (Flexbox) -->
-  <header class="bg-white border-b border-slate-200 px-6 py-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-      <h1 class="text-lg font-bold">Judul Grid</h1>
-      <nav class="flex gap-4 text-sm text-slate-600">
-        <a href="#" class="hover:text-slate-900">Home</a>
-        <a href="#" class="hover:text-slate-900">Tentang</a>
-      </nav>
+  <!-- HEADER (Flexbox) -->
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="#" class="flex items-center gap-2 font-bold text-slate-900">
+          <span class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center text-sm">DG</span>
+          <span>CatalogGrid</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-5 text-sm text-slate-600">
+          <a href="#catalog" class="hover:text-slate-900 font-medium">Katalog</a>
+          <a href="#stats" class="hover:text-slate-900">Ringkasan</a>
+          <a href="#table" class="hover:text-slate-900">Data</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <input
+          type="search"
+          placeholder="Cari item..."
+          class="hidden sm:block w-48 lg:w-64 text-sm px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-slate-500"
+        />
+        <button class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">
+          Tambah
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- BRANCH-2: Konten & Sidebar (Grid) -->
-  <main class="max-w-6xl w-full mx-auto flex-1 px-6 py-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-    <section class="md:col-span-2 bg-white border border-slate-200 rounded-lg p-5">
-      <h2 class="font-semibold mb-2">Konten Utama</h2>
-      <p class="text-sm text-slate-600">Ini contoh area konten pakai CSS Grid (2 kolom).</p>
-    </section>
+  <!-- HERO + STATS (Flex + Grid) -->
+  <section id="stats" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6">
+    <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="max-w-xl space-y-2">
+        <span class="inline-block text-xs uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-full">
+          Tailwind Layout
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold">Layout Grid & Flexbox Multi-Section</h1>
+        <p class="text-sm text-slate-300">
+          Kombinasi bar navigasi fleksibel, kartu statistik, grid 3 kolom responsif, sidebar filter, dan tabel.
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+        <div class="bg-white/10 rounded-xl p-3.5">
+          <p class="text-xs text-slate-300">Produk</p>
+          <p class="text-xl font-bold mt-0.5">24</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3.5">
+          <p class="text-xs text-slate-300">Kategori</p>
+          <p class="text-xl font-bold mt-0.5">6</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3.5">
+          <p class="text-xs text-slate-300">Stok</p>
+          <p class="text-xl font-bold mt-0.5">92%</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <aside class="bg-white border border-slate-200 rounded-lg p-5">
-      <h2 class="font-semibold mb-2">Sidebar</h2>
-      <p class="text-sm text-slate-600">Ini area samping (1 kolom).</p>
+  <!-- MAIN CONTENT + SIDEBAR (Grid 12 kolom) -->
+  <main id="catalog" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Kolom Kiri (8/12) -->
+    <div class="lg:col-span-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-semibold">Daftar Item</h2>
+        <div class="flex gap-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-slate-900 text-white">Semua</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600">Flex</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600">Grid</span>
+        </div>
+      </div>
+
+      <!-- Grid Cards (3 kolom di desktop) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="h-28 rounded-lg bg-gradient-to-br from-slate-200 to-slate-300"></div>
+            <h3 class="font-semibold">Paket Starter</h3>
+            <p class="text-xs text-slate-600">Struktur kartu seragam dengan tinggi tombol sejajar pakai flex-col.</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <span class="font-bold text-sm">Rp75.000</span>
+            <button class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-medium">Detail</button>
+          </div>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="h-28 rounded-lg bg-gradient-to-br from-sky-100 to-slate-200"></div>
+            <h3 class="font-semibold">Paket Pro</h3>
+            <p class="text-xs text-slate-600">Cocok untuk katalog multi-baris dengan jarak antar kolom konsisten.</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <span class="font-bold text-sm">Rp145.000</span>
+            <button class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-medium">Detail</button>
+          </div>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="h-28 rounded-lg bg-gradient-to-br from-amber-100 to-slate-200"></div>
+            <h3 class="font-semibold">Paket Bundle</h3>
+            <p class="text-xs text-slate-600">Otomatis turun ke 1 kolom di layar kecil tanpa overflow horizontal.</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <span class="font-bold text-sm">Rp230.000</span>
+            <button class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-medium">Detail</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tabel Ringkas -->
+      <div id="table" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="font-semibold text-sm">Log Aktivitas</h3>
+          <span class="text-xs text-slate-500">3 baris</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+              <tr>
+                <th class="px-4 py-2.5">Branch</th>
+                <th class="px-4 py-2.5">Bagian</th>
+                <th class="px-4 py-2.5">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">branch-1</td>
+                <td class="px-4 py-2.5">Header & Navbar</td>
+                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs">Siap</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">branch-2</td>
+                <td class="px-4 py-2.5">Grid Konten</td>
+                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs">Siap</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">branch-3</td>
+                <td class="px-4 py-2.5">Footer</td>
+                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 text-xs">Review</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar (4/12) -->
+    <aside class="lg:col-span-4 space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <h3 class="font-semibold">Filter Cepat</h3>
+        <div class="space-y-2 text-sm">
+          <label class="flex items-center gap-2"><input type="checkbox" checked class="rounded" /> Tampilkan harga</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="rounded" /> Hanya stok tersedia</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="rounded" /> Diskon aktif</label>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+        <h3 class="font-semibold">Catatan</h3>
+        <ul class="space-y-2.5 text-sm text-slate-600">
+          <li class="flex items-start gap-2">
+            <span class="w-2 h-2 rounded-full bg-slate-900 mt-1.5"></span>
+            <span>Pakai <code class="text-xs bg-slate-100 px-1 rounded">grid-cols-12</code> untuk membagi area utama & sidebar.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-2 h-2 rounded-full bg-slate-900 mt-1.5"></span>
+            <span>Pakai <code class="text-xs bg-slate-100 px-1 rounded">flex-col justify-between</code> agar footer kartu rata.</span>
+          </li>
+        </ul>
+      </div>
     </aside>
   </main>
 
-  <!-- BRANCH-3: Footer -->
-  <footer class="bg-white border-t border-slate-200 px-6 py-4 text-center text-sm text-slate-500">
-    &copy; 2026 Tugas Web
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+      <div>
+        <p class="font-bold text-slate-900">CatalogGrid</p>
+        <p class="text-slate-500 mt-1">Latihan layout responsif Tailwind CSS.</p>
+      </div>
+      <div class="space-y-1 text-slate-600">
+        <p class="font-semibold text-slate-900">Navigasi</p>
+        <p><a href="#stats" class="hover:underline">Ringkasan</a></p>
+        <p><a href="#catalog" class="hover:underline">Katalog</a></p>
+      </div>
+      <div class="text-slate-500 sm:text-right">
+        <p>&copy; 2026 Tugas Web</p>
+      </div>
+    </div>
   </footer>
 
 </body>
